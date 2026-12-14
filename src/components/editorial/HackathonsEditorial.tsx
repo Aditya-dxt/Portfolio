@@ -39,9 +39,9 @@ export function HackathonsEditorial() {
           <div>
             <span className="font-mono text-[0.78rem] tracking-[0.12em] text-[#C89B3C] block mb-1.5">07 / HACKATHONS</span>
             <h2 className="font-serif text-[clamp(2rem,4vw,3.2rem)] font-extrabold tracking-[0.02em]">HACKATHONS LED</h2>
-            <p className="text-[0.92rem] text-[var(--text-light-muted)] mt-1">Six national stages — team lead, ship fast, learn faster.</p>
+            <p className="text-[0.92rem] text-[var(--text-light-muted)] mt-1">{portfolio.hackathons.length} national & flagship stages — team lead, ship fast, learn faster.</p>
           </div>
-          <button onClick={() => navigate('/archive#hackathons')} className="font-mono text-[0.72rem] font-bold tracking-wide bg-[#C89B3C] text-[#0F1F3D] px-4 py-2 rounded-full hover:bg-[#D4A84A] transition-colors">View all 6 →</button>
+          <button onClick={() => navigate('/archive#hackathons')} className="font-mono text-[0.72rem] font-bold tracking-wide bg-[#C89B3C] text-[#0F1F3D] px-4 py-2 rounded-full hover:bg-[#D4A84A] transition-colors">View all {portfolio.hackathons.length} →</button>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2 auto-rows-fr">
@@ -96,13 +96,13 @@ export function HackathonsEditorial() {
           <button type="button" onClick={() => navigate('/archive#hackathons')} className="hack-card group relative overflow-hidden rounded-[18px] border border-[rgba(200,155,60,0.22)] bg-[#0F1F3D] text-left hover:bg-[#162E4D]/80 transition-colors flex flex-col p-7 justify-between min-h-[340px]">
             <div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C89B3C] text-[#0F1F3D] font-bold">◈</span>
-              <h4 className="mt-3 font-serif text-[1.25rem] font-extrabold leading-tight text-[#FAF7F0]">Explore all hackathons</h4>
-              <p className="mt-1 font-mono text-[0.72rem] leading-relaxed text-[#F3E8D0]/70">India Innovates, FAR AWAY, iQOO, Green Bharat, AVEVA & more — open full archive</p>
+              <h4 className="mt-3 font-serif text-[1.25rem] font-extrabold leading-tight text-[#FAF7F0]">Explore more</h4>
+              <p className="mt-1 font-mono text-[0.72rem] leading-relaxed text-[#F3E8D0]/70">iQOO Hackathon, Hack for Green Bharat, AVEVA AI/ML, Technex '26 & all {portfolio.hackathons.length} hackathons — open full archive</p>
             </div>
             <div className="mt-6">
               <div className="flex -space-x-2">
-                {portfolio.hackathons.slice(0,5).map((h:any)=>(<span key={h.name} className="h-9 w-9 rounded-full border-2 border-[#0F1F3D] overflow-hidden bg-[#FAF7F0] grid place-items-center"><img src={h.image} alt="" className="h-full w-full object-cover" /></span>))}
-                <span className="h-9 w-9 rounded-full border-2 border-[#0F1F3D] bg-[#C89B3C] grid place-items-center font-mono text-[0.62rem] font-bold text-[#0F1F3D]">+1</span>
+                {portfolio.hackathons.slice(5).map((h:any)=>(<span key={h.name} className="h-9 w-9 rounded-full border-2 border-[#0F1F3D] overflow-hidden bg-[#FAF7F0] grid place-items-center"><img src={h.image} alt={h.name} className="h-full w-full object-cover" /></span>))}
+                <span className="h-9 w-9 rounded-full border-2 border-[#0F1F3D] bg-[#C89B3C] grid place-items-center font-mono text-[0.62rem] font-bold text-[#0F1F3D]">+{portfolio.hackathons.length - 5}</span>
               </div>
               <span className="mt-3 inline-flex items-center gap-2 font-mono text-[0.72rem] font-bold tracking-wide text-[#C89B3C]">Open archive <span className="transition-transform group-hover:translate-x-1">→</span></span>
             </div>

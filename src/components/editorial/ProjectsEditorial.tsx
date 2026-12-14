@@ -34,11 +34,24 @@ const allProjects: Proj[] = [
     live: portfolio.projectsFeatured[0].live,
     github: portfolio.projectsFeatured[0].github,
     accent: '#C89B3C',
-    year: '2026 · SIH',
-    role: 'Lead · AI Research',
-    features: ['INSAT-3DR 4-band MOSDAC ingestion', 'Temporal 3D-CNN — 4-class risk grading', 'Grad-CAM explainability overlays', 'FastAPI + React live-inference dashboard'],
-    code: { lang: 'python', lines: ['class Temporal3DCNN(nn.Module):', '    def forward(self, x):  # x: [B, 4, T, H, W]', '        feat = self.encoder(x)', '        risk = self.classifier(feat)  # 4 classes', '        return risk, grad_cam(feat)'] },
-    hero: '',
+    year: '2026 · Geospatial',
+    role: 'Full-Stack & AI Architect',
+    features: [
+      'SatQuery Vision: Esri Wayback 0.5m & Sentinel-2 10m change detection',
+      'Platt calibration (ECE 0.0557) & Shannon entropy uncertainty',
+      '441 real OSM / Esri Kanpur sensitivity-zone polygons',
+      'ARES energy-aware UAV triage with strict safe-return reserve',
+    ],
+    code: {
+      lang: 'python',
+      lines: [
+        'def ares_triage(cand, battery_j, reserve_j):',
+        '    if cand.in_zone and battery_j - cand.cost_j >= reserve_j:',
+        '        return "RECAPTURE_UAV_SORTIE"',
+        '    return "HUMAN_REVIEW" if cand.uncertainty > 0.7 else "CLEAR"',
+      ],
+    },
+    hero: '/images/projects/orbitra.png',
   },
   {
     id: '02',
@@ -70,17 +83,30 @@ const allProjects: Proj[] = [
     live: portfolio.projectsFeatured[2].live,
     github: portfolio.projectsFeatured[2].github,
     accent: '#1B4D3E',
-    year: '2025 · Live',
-    role: 'Full-Stack Owner',
-    features: ['JWT + RBAC + Stripe lifecycle', '~35% latency cut — optimized MongoDB', 'SOLID / MVC, CORS-hardened prod', 'Admin analytics + order tracking'],
-    code: { lang: 'typescript', lines: ['app.post("/checkout", auth, rbac("user"),', '  stripe.webhook(async (session) => {', '    await Order.create(session)', '  })', ')'] },
-    hero: '/images/projects/project2.png',
+    year: '2026 · Civic Spatial',
+    role: 'Full-Stack & Spatial Lead',
+    features: [
+      'Interactive Gram Panchayat digital twin (Bhitargaon pilot)',
+      'PostGIS geodesic KNN service buffers & walking catchments',
+      '8-pillar Village Health Score & What-If scenario simulator',
+      'Bilingual English / Hindi UI with strict data provenance',
+    ],
+    code: {
+      lang: 'sql',
+      lines: [
+        'SELECT ward_id, ST_Distance(geom, facility.geom) AS access_m',
+        'FROM village_parcels, LATERAL nearest_service(geom)',
+        'WHERE health_index < 75.0',
+        'ORDER BY priority_score DESC;',
+      ],
+    },
+    hero: '/images/projects/gramsetu.jpg',
   },
   {
     id: '04',
-    badge: 'FEATURED',
-    lang: 'REACT · OPENAI · GEMINI',
-    snippet: 'interview-ai/pipeline/dual_eval.ts',
+    badge: 'SHIPPED',
+    lang: 'REACT · FASTAPI · PHI-3-MINI',
+    snippet: 'campusiq/ml/shap_risk_predictor.py',
     title: portfolio.projectsSecondary[0].title,
     subtitle: portfolio.projectsSecondary[0].subtitle,
     desc: portfolio.projectsSecondary[0].desc,
@@ -88,17 +114,29 @@ const allProjects: Proj[] = [
     live: portfolio.projectsSecondary[0].live,
     github: portfolio.projectsSecondary[0].github,
     accent: '#2A3A6A',
-    year: '2025 · Shipped',
-    role: 'AI Product',
-    features: ['Dual AI: OpenAI + Gemini question gen', 'Real-time streaming evaluation', 'Voice, code & behavioural scoring', 'Shareable report + retry loop'],
-    code: { lang: 'typescript', lines: ['const q = await dual.generate({', '  role, level, stack', '});', 'for await (const tok of evaluate(q, answer)) {', '  stream.send(tok)', '}'] },
+    year: '2026 · Shipped',
+    role: 'Team Lead — PSIT Kanpur',
+    features: [
+      'Offline Phi-3-mini + Chroma RAG study assistant',
+      'XGBoost placement-risk predictor with SHAP explainability',
+      'ATS resume scoring vs job descriptions + GitHub insights',
+      'Closed-loop mentor intervention & Supabase RBAC',
+    ],
+    code: {
+      lang: 'python',
+      lines: [
+        'risk = xgb_model.predict_proba(student_features)[0][1]',
+        'shap_vals = explainer.shap_values(student_features)',
+        'return {"risk": risk, "factors": top_factors(shap_vals)}',
+      ],
+    },
     hero: '/images/projects/project3.png',
   },
   {
     id: '05',
-    badge: 'FEATURED',
-    lang: 'REACT 18 · FRAMER · TAILWIND',
-    snippet: 'brew-and-co/app/scroll.tsx',
+    badge: 'LIVE',
+    lang: 'REACT · NODE · STRIPE',
+    snippet: 'sneakervault/server/mongo/optimized.ts',
     title: portfolio.projectsSecondary[1].title,
     subtitle: portfolio.projectsSecondary[1].subtitle,
     desc: portfolio.projectsSecondary[1].desc,
@@ -107,17 +145,17 @@ const allProjects: Proj[] = [
     github: portfolio.projectsSecondary[1].github,
     accent: '#8E6A2E',
     year: '2025 · Live',
-    role: 'Design + Frontend',
-    features: ['Editorial layout —  editorial grid + 3D glass', 'Framer Motion scroll storytelling', 'Vite + Tailwind — 95+ Lighthouse', 'Headless CMS-ready sections'],
-    code: { lang: 'tsx', lines: ['<Parallax speed={-0.2}>', '  <GlassCard tilt={8}>', '    <BrewStory />', '  </GlassCard>', '</Parallax>'] },
-    hero: '/images/projects/project4.png',
+    role: 'Full-Stack Owner',
+    features: ['JWT + RBAC + Stripe lifecycle', '~35% latency cut — optimized MongoDB', 'SOLID / MVC, CORS-hardened prod', 'Admin analytics + order tracking'],
+    code: { lang: 'typescript', lines: ['app.post("/checkout", auth, rbac("user"),', '  stripe.webhook(async (session) => {', '    await Order.create(session)', '  })', ')'] },
+    hero: '/images/projects/project2.png',
   },
 ];
 
 export function ProjectsEditorial() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const isDragging = useRef(false);
   const startX = useRef(0);
   const scrollStart = useRef(0);
