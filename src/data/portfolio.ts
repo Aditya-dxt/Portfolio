@@ -17,7 +17,7 @@ export const portfolio = {
   leetcode: 'https://leetcode.com/u/DEVELOPER-404/',
   hackerrank: 'https://www.hackerrank.com/profile/aditya_dxt',
   instagram: 'https://www.instagram.com/indeedaditya/',
-  resumePath: '/resume/SDE-Resume.pdf',
+  resumePath: '/resume/Resume.pdf',
   bookingUrl: 'https://calendly.com/adityadxt1910/30min',
   profileImage: '/images/aditya-hero-3d.png',
   bio: `Full-Stack & AI Engineer crafting production-grade, human-centered products — from high-performance MERN systems with secure auth, RBAC, Stripe and real-time engines to intelligent experiences powered by OpenAI, Gemini, RAG and LangChain. I build with clean architecture and a bias for shipping: fast, reliable, AI-native software that blends engineering precision with thoughtful design and measurably elevates how people work and create.`,

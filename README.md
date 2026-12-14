@@ -14,7 +14,7 @@
 
 *National Finalist — India Innovates 2026 · 300+ DSA · MERN + RAG · Bharat Mandapam, New Delhi*
 
-[Live Site](https://aditya-dixit.vercel.app) · [LinkedIn](https://www.linkedin.com/in/aditya-dixit-085862333/) · [GitHub](https://github.com/Aditya-dxt) · [Book a Call](https://calendly.com/adityadxt1910/30min) · [Resume](public/resume/SDE-Resume.pdf)
+[Live Site](https://aditya-dixit.vercel.app) · [LinkedIn](https://www.linkedin.com/in/aditya-dixit-085862333/) · [GitHub](https://github.com/Aditya-dxt) · [Book a Call](https://calendly.com/adityadxt1910/30min) · [Resume](public/resume/Resume.pdf)
 
 </div>
 
@@ -119,7 +119,7 @@ portfolio/
 │   │   ├── aditya-hero-3d.png
 │   │   ├── college.jpg / school.jpg
 │   │   └── contact-profile.png
-│   └── resume/SDE-Resume.pdf
+│   └── resume/Resume.pdf
 ├── src/
 │   ├── components/
 │   │   └── editorial/     # Hero, Projects, ProcessSkills, Experience,
