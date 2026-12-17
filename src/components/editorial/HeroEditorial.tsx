@@ -210,10 +210,6 @@ export function HeroEditorial() {
               <style>{`.near #hero-bubble{opacity:1 !important; transform: translateX(-50%) translateY(-115%) scale(1) !important;}`}</style>
             </div>
 
-            {/* floating tech pills - completely new positions */}
-            <span className="absolute -top-2 -right-2 lg:right-0 bg-[#0F1F3D] text-[#C89B3C] border border-[rgba(200,155,60,0.22)] px-3.5 py-1.5 rounded-full font-mono text-[0.72rem] font-bold shadow-[0_6px_18px_rgba(15,31,61,0.12)] hidden sm:inline-flex animate-[badgeFloat_4s_ease-in-out_infinite]">RAG • LLMs</span>
-            <span className="absolute top-[38%] -left-3 lg:-left-4 bg-[#FAF7F0] text-[#7A263A] border border-[rgba(200,155,60,0.18)] px-3.5 py-1.5 rounded-full font-mono text-[0.72rem] font-bold shadow-[0_6px_18px_rgba(15,31,61,0.10)] hidden sm:inline-flex animate-[badgeFloat_5s_ease-in-out_infinite_0.8s]">React / Next.js</span>
-            <span className="absolute bottom-[18%] -right-3 lg:-right-4 bg-[#7A263A] text-[#FAF7F0] px-3.5 py-1.5 rounded-full font-mono text-[0.72rem] font-bold shadow-[0_6px_18px_rgba(15,31,61,0.14)] hidden sm:inline-flex animate-[badgeFloat_4.6s_ease-in-out_infinite_1.4s]">LangChain • PyTorch</span>
 
             {/* rotating stamp - new placement */}
             <div className="absolute -bottom-8 -right-2 lg:-right-6 w-[118px] h-[118px] hidden sm:block pointer-events-none">
