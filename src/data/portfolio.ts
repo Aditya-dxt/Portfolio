@@ -318,6 +318,18 @@ export const portfolio = {
       badge: 'CITY SHORTLISTED',
     },
     {
+      name: 'Smart India Hackathon 2026',
+      org: 'Ministry of Education · MoE Innovation Cell · AICTE',
+      venue: 'PSIT Kanpur · Internal Round',
+      date: '2026',
+      role: 'Team Leader — Internal Round Selected',
+      project: '',
+      desc: 'Selected in the Internal Hackathon Round for Smart India Hackathon 2026 — led team from problem scoping and system architecture through prototype evaluation.',
+      tags: ['SIH 2026', 'Internal Selected', 'National'],
+      image: '/images/projects/SIH-2026.jpg',
+      badge: 'INTERNAL SELECTED',
+    },
+    {
       name: 'Hackyard Build 2026',
       org: 'Hackyard × IIT Guwahati',
       venue: 'IIT Guwahati',

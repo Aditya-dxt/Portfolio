@@ -97,7 +97,7 @@ export function HackathonsEditorial() {
             <div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C89B3C] text-[#0F1F3D] font-bold">◈</span>
               <h4 className="mt-3 font-serif text-[1.25rem] font-extrabold leading-tight text-[#FAF7F0]">Explore more</h4>
-              <p className="mt-1 font-mono text-[0.72rem] leading-relaxed text-[#F3E8D0]/70">iQOO Hackathon, Hack for Green Bharat, AVEVA AI/ML, Technex '26 & all {portfolio.hackathons.length} hackathons — open full archive</p>
+              <p className="mt-1 font-mono text-[0.72rem] leading-relaxed text-[#F3E8D0]/70">FAR AWAY 2026, iQOO Hackathon, Hack for Green Bharat, AVEVA AI/ML, Technex '26 & all {portfolio.hackathons.length} hackathons — open full archive</p>
             </div>
             <div className="mt-6">
               <div className="flex -space-x-2">
