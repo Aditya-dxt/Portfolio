@@ -62,25 +62,25 @@ export function SportsCertificatesEditorial() {
             <div className="flex items-center gap-2">
               <span className="sports-trophy grid h-8 w-8 place-items-center rounded-full bg-[#C89B3C] text-[#0F1F3D] text-[0.9rem] shadow-[0_6px_16px_rgba(0,0,0,0.25)]">🏆</span>
               <span className="font-mono text-[0.70rem] font-bold tracking-[0.18em] text-[#C89B3C]">05B / FIELD HONORS</span>
-              <span className="hidden sm:inline-flex rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.62rem] tracking-wide text-white/80 border border-white/10">ST. THOMAS · 2018-24 · 09 FRAMED</span>
+              <span className="hidden sm:inline-flex rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.62rem] tracking-wide text-white/80 border border-white/10">ST. THOMAS · 2018-24 · {String(certs.length).padStart(2, '0')} FRAMED</span>
             </div>
             <h2 className="mt-2 font-serif text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold leading-none tracking-tight">SPORTS <span className="italic font-normal text-[#F3E8D0]">— Certificates</span></h2>
-            <p className="mt-2 max-w-[52rem] font-mono text-[0.72rem] tracking-wide text-[#F3E8D0]/70">Nine framed proofs — courts, podiums & captaincy. Tap any frame to view full size. Separate from tech vault.</p>
+            <p className="mt-2 max-w-[52rem] font-mono text-[0.72rem] tracking-wide text-[#F3E8D0]/70">{certs.length} framed proofs — courts, podiums & captaincy. Tap any frame to view full size. Separate from tech vault.</p>
           </div>
           <button
             onClick={() => navigate('/archive#sports')}
             className="hidden sm:inline-flex font-mono text-[0.72rem] font-bold tracking-wide bg-[#FAF7F0] text-[#7A263A] px-4 py-2 rounded-full hover:bg-white transition-colors"
           >
-            View all 9 →
+            View all {certs.length} →
           </button>
         </div>
 
         <div className="relative mt-5 overflow-hidden rounded-full border border-white/10 bg-white/[0.06] backdrop-blur">
           <div className="flex animate-[marquee_16s_linear_infinite] whitespace-nowrap py-2 will-change-transform">
             <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#F3E8D0]">STATE · DISTRICT · ZONAL · THOMASIANS · BASKETBALL · ATHLETICS · HOUSE CAPTAIN · SPORTS CAPTAIN ·</span>
-            <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#C89B3C]">2018 — 2024 · 09 CERTIFICATES · FRAMED ·</span>
+            <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#C89B3C]">2018 — 2024 · {String(certs.length).padStart(2, '0')} CERTIFICATES · FRAMED ·</span>
             <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#F3E8D0]">STATE · DISTRICT · ZONAL · THOMASIANS · BASKETBALL · ATHLETICS · HOUSE CAPTAIN · SPORTS CAPTAIN ·</span>
-            <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#C89B3C]">2018 — 2024 · 09 CERTIFICATES · FRAMED ·</span>
+            <span className="mx-6 font-mono text-[0.68rem] tracking-[0.14em] text-[#C89B3C]">2018 — 2024 · {String(certs.length).padStart(2, '0')} CERTIFICATES · FRAMED ·</span>
           </div>
           <style>{`@keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }`}</style>
         </div>
@@ -128,7 +128,7 @@ export function SportsCertificatesEditorial() {
           >
             <div className="p-6 pb-3">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C89B3C] text-[#0F1F3D] font-bold">◈</span>
-              <h4 className="mt-3 font-serif text-[1.18rem] font-extrabold leading-tight text-[#FAF7F0]">Explore all 9 frames</h4>
+              <h4 className="mt-3 font-serif text-[1.18rem] font-extrabold leading-tight text-[#FAF7F0]">Explore all {certs.length} frames</h4>
               <p className="mt-1 font-mono text-[0.72rem] leading-relaxed text-[#F3E8D0]/70">St. Thomas · State · District · Zonal — tap to open full stadium vault</p>
             </div>
             <div className="mt-auto p-6 pt-3">
@@ -145,7 +145,7 @@ export function SportsCertificatesEditorial() {
           </button>
         </div>
 
-        <p className="mt-4 text-center font-mono text-[0.66rem] tracking-wide text-[#F3E8D0]/60 sm:hidden">Tap Explore to see all 9 · frames open full size</p>
+        <p className="mt-4 text-center font-mono text-[0.66rem] tracking-wide text-[#F3E8D0]/60 sm:hidden">Tap Explore to see all {certs.length} · frames open full size</p>
 
         {active && (
           <div className="fixed inset-0 z-[80] grid place-items-center bg-[#0F1F3D]/80 backdrop-blur-[6px] p-4 sm:p-6" onClick={() => setActive(null)}>

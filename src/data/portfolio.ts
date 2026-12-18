@@ -212,6 +212,8 @@ export const portfolio = {
     { name: 'Sports Certificate — 07', image: '/images/sports/7.png', label: '07' },
     { name: 'Sports Certificate — 08', image: '/images/sports/8.png', label: '08' },
     { name: 'Sports Certificate — 09', image: '/images/sports/9.png', label: '09' },
+    { name: 'House Captain (St. Joseph House) — 2022–23', image: '/images/sports/10.png', label: '10' },
+    { name: 'Sports Captain — 2023–24', image: '/images/sports/11.png', label: '11' },
   ],
 
   certifications: [

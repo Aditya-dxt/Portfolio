@@ -39,10 +39,10 @@ export default function Archive() {
           <div>
             <Link to="/" className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C]/20 bg-white px-3.5 py-1.5 font-mono text-[0.70rem] font-bold tracking-wide text-[#0F1F3D] hover:border-[#C89B3C]/40 transition-colors">← Back to portfolio</Link>
             <h1 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-none tracking-tight">ARCHIVE <span className="italic font-normal text-[#7A263A]">— Vault</span></h1>
-            <p className="mt-2 max-w-[58rem] font-mono text-[0.72rem] tracking-wide text-[#756F65]">One page for everything: Sports (9) + Certifications ({certs.length}) + Hackathons ({hacks.length}) + Achievements + Photography (15). Use Explore on the home page to land here — or filter below.</p>
+            <p className="mt-2 max-w-[58rem] font-mono text-[0.72rem] tracking-wide text-[#756F65]">One page for everything: Sports ({sportsCerts.length}) + Certifications ({certs.length}) + Hackathons ({hacks.length}) + Achievements + Photography (15). Use Explore on the home page to land here — or filter below.</p>
           </div>
           <div className="flex flex-wrap gap-2 self-end">
-            <span className="hidden sm:inline-flex rounded-full bg-[#0F1F3D] px-3 py-1.5 font-mono text-[0.66rem] tracking-wide text-[#FAF7F0]">9 SPORTS · {certs.length} CERTS · {hacks.length} HACKS · 15 PHOTOS</span>
+            <span className="hidden sm:inline-flex rounded-full bg-[#0F1F3D] px-3 py-1.5 font-mono text-[0.66rem] tracking-wide text-[#FAF7F0]">{sportsCerts.length} SPORTS · {certs.length} CERTS · {hacks.length} HACKS · 15 PHOTOS</span>
           </div>
         </div>
 
@@ -50,8 +50,8 @@ export default function Archive() {
         <div className="sticky top-[64px] z-20 -mx-[4vw] mt-6 border-y border-[#C89B3C]/12 bg-[#FAF7F0]/90 px-[4vw] py-3 backdrop-blur">
           <div className="flex flex-wrap gap-2">
             {([
-              ['all', `All — ${9 + certs.length + hacks.length + 15}`],
-              ['sports', `Sports — 9`],
+              ['all', `All — ${sportsCerts.length + certs.length + hacks.length + 15}`],
+              ['sports', `Sports — ${sportsCerts.length}`],
               ['certs', `Certifications — ${certs.length}`],
               ['hacks', `Hackathons — ${hacks.length}`],
               ['achievements', `Achievements — ${achievements.length + sportsAchievements.length}`],
@@ -107,7 +107,7 @@ export default function Archive() {
                 <div>
                   <span className="inline-flex items-center gap-2 font-mono text-[0.70rem] font-bold tracking-[0.14em] text-[#C89B3C]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#C89B3C] text-[#0F1F3D] text-[0.75rem]">🏆</span> 02 / FIELD HONORS — SPORTS</span>
                   <h2 className="mt-2 font-serif text-[1.7rem] font-extrabold leading-none">SPORTS <span className="italic font-normal text-[#F3E8D0]">— Certificates</span></h2>
-                  <p className="mt-1 font-mono text-[0.68rem] text-[#F3E8D0]/70">9 framed proofs — courts, podiums & captaincy · tap to enlarge</p>
+                  <p className="mt-1 font-mono text-[0.68rem] text-[#F3E8D0]/70">{sportsCerts.length} framed proofs — courts, podiums & captaincy · tap to enlarge</p>
                 </div>
                 <span className="rounded-full bg-white/10 px-3 py-1.5 font-mono text-[0.66rem] tracking-wide text-white border border-white/10">ST. THOMAS · 2018–24</span>
               </div>
