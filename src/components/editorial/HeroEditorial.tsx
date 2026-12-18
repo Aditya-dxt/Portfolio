@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, isReducedMotion } from '@/lib/gsap';
 import { portfolio } from '@/data/portfolio';
 import { useMagnetic } from '@/components/editorial/useMagnetic';
+import { FlipCard } from '@/components/editorial/FlipCard';
 
 const bubbles = [
   "Hey, I'm Aditya! 👋",
@@ -9,6 +10,21 @@ const bubbles = [
   "MERN + Stripe + RBAC 🚀",
   "Grad-CAM explainability 🔥",
   "Got an idea? Let's build 💡",
+];
+
+const personalityQuotes = [
+  {
+    tag: '01 / CRAFT',
+    text: portfolio.philosophy,
+  },
+  {
+    tag: '02 / BIAS FOR SHIPPING',
+    text: portfolio.motto,
+  },
+  {
+    tag: '03 / MINDSET',
+    text: 'Lead like a captain on the court, architect with precision in the codebase, and frame what matters.',
+  },
 ];
 
 export function HeroEditorial() {
@@ -52,7 +68,6 @@ export function HeroEditorial() {
     const stage = stageRef.current;
     if (!card || !stage) return;
     const ctx = gsap.context(() => {
-      let tiltX = 0, tiltY = 0;
       let raf = 0;
       let angle = 0;
       const onMove = (e: MouseEvent) => {
@@ -61,22 +76,14 @@ export function HeroEditorial() {
         const cy = rect.top + rect.height / 2;
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        const nx = dx / (window.innerWidth/2);
-        const ny = dy / (window.innerHeight/2);
-        tiltX = Math.max(-12, Math.min(12, ny * -14));
-        tiltY = Math.max(-16, Math.min(16, nx * 14));
+        const dist = Math.sqrt(dx * dx + dy * dy);
         const now = Date.now();
         if (dist < 260) {
           stage.classList.add('near');
           if (now - lastPop.current > 1800) {
             lastPop.current = now;
-            card.classList.remove('pop');
-            void card.offsetWidth;
-            card.classList.add('pop');
             idxRef.current = (idxRef.current + 1) % bubbles.length;
             setBubble(bubbles[idxRef.current]);
-            setTimeout(() => card.classList.remove('pop'), 600);
           }
         } else stage.classList.remove('near');
       };
@@ -85,9 +92,9 @@ export function HeroEditorial() {
         angle += 0.015;
         const fy = Math.sin(angle) * 5;
         if (!isReducedMotion() && window.innerWidth >= 1024) {
-          gsap.set(card, { y: fy, rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 });
+          gsap.set(card, { y: fy });
         } else {
-          card.style.transform = `translateY(${fy}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+          card.style.transform = `translateY(${fy}px)`;
         }
         raf = requestAnimationFrame(float);
       };
@@ -175,35 +182,90 @@ export function HeroEditorial() {
             </div>
           </div>
 
-          {/* RIGHT - completely redesigned portrait card */}
+          {/* RIGHT - interactive 3D flip portrait card */}
           <div ref={stageRef} className="relative flex flex-col items-center lg:items-end reveal" style={{ transitionDelay: '0.14s' }}>
             {/* gold offset shadow */}
             <div className="absolute top-4 left-4 lg:left-auto lg:right-4 w-[320px] h-[400px] lg:w-[360px] lg:h-[440px] bg-[#C89B3C]/20 rounded-[28px] hidden lg:block" aria-hidden />
-            {/* navy frame */}
-            <div ref={cardRef} className="mascot-card relative w-[320px] h-[400px] lg:w-[360px] lg:h-[440px] bg-[#FAF7F0] rounded-[28px] overflow-hidden border-[1.5px] border-[#0F1F3D] shadow-[0_24px_50px_rgba(15,31,61,0.14)] will-change-transform" style={{ transformStyle: 'preserve-3d' }}>
-              {/* gold corner brackets */}
-              <span className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#C89B3C] rounded-tl-[8px] z-10" />
-              <span className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#C89B3C] rounded-tr-[8px] z-10" />
-              <span className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#C89B3C] rounded-bl-[8px] z-10" />
-              <span className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#C89B3C] rounded-br-[8px] z-10" />
+            {/* float + parallax wrapper around FlipCard */}
+            <div ref={cardRef} className="relative will-change-transform">
+              <FlipCard
+                className="w-[320px] h-[400px] lg:w-[360px] lg:h-[440px]"
+                flipOnHover
+                flipOnClick={false}
+                tilt
+                tiltMax={10}
+                glare
+                glareOpacity={0.22}
+                hoverScale={1.02}
+                radius={28}
+                stiffness={170}
+                damping={20}
+                ariaLabel="Aditya Dixit — hover to flip for quotes"
+                front={
+                  <div className="relative w-full h-full bg-[#FAF7F0] rounded-[28px] overflow-hidden border-[1.5px] border-[#0F1F3D]">
+                    {/* gold corner brackets */}
+                    <span className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#C89B3C] rounded-tl-[8px] z-10" />
+                    <span className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#C89B3C] rounded-tr-[8px] z-10" />
+                    <span className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#C89B3C] rounded-bl-[8px] z-10" />
+                    <span className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#C89B3C] rounded-br-[8px] z-10" />
 
-              {/* navy top bar inside card */}
-              <div className="absolute top-0 inset-x-0 h-9 bg-[#0F1F3D] flex items-center justify-between px-4 z-10">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C89B3C]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#7A263A]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FAF7F0]/70" />
-                </span>
-                <span className="font-mono text-[0.62rem] tracking-[0.12em] text-[#FAF7F0]/80">ADITYA.DEV — 2026</span>
-              </div>
+                    {/* navy top bar inside card */}
+                    <div className="absolute top-0 inset-x-0 h-9 bg-[#0F1F3D] flex items-center justify-between px-4 z-10">
+                      <span className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#C89B3C]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#7A263A]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FAF7F0]/70" />
+                      </span>
+                      <span className="font-mono text-[0.62rem] tracking-[0.12em] text-[#FAF7F0]/80">ADITYA.DEV — 2026</span>
+                    </div>
 
-              <img src={portfolio.profileImage} alt="Aditya Dixit — 3D avatar" className="w-full h-full object-cover object-top pt-9" />
+                    <img src={portfolio.profileImage} alt="Aditya Dixit — 3D avatar" className="w-full h-full object-cover object-top pt-9" />
 
-              {/* burgundy bottom label */}
-              <div className="absolute bottom-0 inset-x-0 bg-[#0F1F3D]/90 backdrop-blur px-4 py-3 flex items-center justify-between">
-                <span className="font-mono text-[0.68rem] tracking-[0.12em] text-[#F3E8D0]">FULL-STACK & AI</span>
-                <span className="font-mono text-[0.68rem] font-bold text-[#C89B3C]">KANPUR • INDIA</span>
-              </div>
+                    {/* navy bottom label */}
+                    <div className="absolute bottom-0 inset-x-0 bg-[#0F1F3D]/90 backdrop-blur px-4 py-3 flex items-center justify-between">
+                      <span className="font-mono text-[0.68rem] tracking-[0.12em] text-[#F3E8D0]">FULL-STACK & AI</span>
+                      <span className="font-mono text-[0.68rem] font-bold text-[#C89B3C]">KANPUR • INDIA</span>
+                    </div>
+                  </div>
+                }
+                back={
+                  <div className="relative w-full h-full bg-[#0F1F3D] text-[#FAF7F0] rounded-[28px] overflow-hidden border-[1.5px] border-[#C89B3C]/60 flex flex-col justify-between p-5 pt-12">
+                    {/* subtle radial glow */}
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,155,60,0.16),transparent_60%)]" />
+                    {/* gold corner brackets */}
+                    <span className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#C89B3C] rounded-tl-[8px] z-10" />
+                    <span className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#C89B3C] rounded-tr-[8px] z-10" />
+                    <span className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#C89B3C] rounded-bl-[8px] z-10" />
+                    <span className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#C89B3C] rounded-br-[8px] z-10" />
+
+                    {/* top bar */}
+                    <div className="absolute top-0 inset-x-0 h-9 bg-[#0B172E] border-b border-[#C89B3C]/20 flex items-center justify-between px-4 z-10">
+                      <span className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#C89B3C]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#7A263A]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FAF7F0]/70" />
+                      </span>
+                      <span className="font-mono text-[0.62rem] tracking-[0.12em] text-[#C89B3C]">CREDO // MANIFESTO</span>
+                    </div>
+
+                    <div className="relative z-10 flex flex-col gap-3.5 my-auto">
+                      {personalityQuotes.map((q, i) => (
+                        <div key={q.tag} className={`${i > 0 ? 'pt-3 border-t border-[#C89B3C]/18' : ''}`}>
+                          <span className="font-mono text-[0.58rem] tracking-[0.14em] text-[#C89B3C] block mb-1">{q.tag}</span>
+                          <p className={`${i === 0 ? 'font-serif italic text-[1.02rem] leading-[1.42] text-[#FAF7F0]' : 'text-[0.82rem] leading-[1.48] text-[#F3E8D0]/90'}`}>
+                            “{q.text}”
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="relative z-10 flex items-center justify-between pt-2 border-t border-[#C89B3C]/20">
+                      <span className="font-script text-[1.45rem] text-[#C89B3C] leading-none">Aditya Dixit</span>
+                      <span className="font-mono text-[0.58rem] tracking-[0.12em] text-[#F3E8D0]/70">BUILDER · LEADER</span>
+                    </div>
+                  </div>
+                }
+              />
 
               {/* speech bubble */}
               <div id="hero-bubble" className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#0F1F3D] text-[#FAF7F0] font-bold text-[0.8rem] px-4 py-2 rounded-full whitespace-nowrap shadow-[0_8px_24px_rgba(15,31,61,0.22)] opacity-0 pointer-events-none z-20" style={{ transform: 'translateX(-50%) translateY(-90%) scale(0.9)', transition: 'transform 0.32s cubic-bezier(0.34,1.56,0.64,1), opacity 0.32s' } as any}>{bubble}</div>
