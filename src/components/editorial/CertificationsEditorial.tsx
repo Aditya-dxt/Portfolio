@@ -42,13 +42,13 @@ export function CertificationsEditorial() {
           <div>
             <span className="font-mono text-[0.78rem] tracking-[0.12em] text-[#C89B3C] block mb-1.5">06 / VAULT</span>
             <h2 className="font-serif text-[clamp(2rem,4vw,3.4rem)] font-extrabold tracking-[-0.02em] leading-none">CERTIFICATIONS</h2>
-            <p className="font-mono text-[0.72rem] tracking-wide text-[#756F65] mt-2">29 credentials — tap any to preview</p>
+            <p className="font-mono text-[0.72rem] tracking-wide text-[#756F65] mt-2">{certs.length} credentials — tap any to preview</p>
           </div>
           <button
             onClick={() => navigate('/archive#certifications')}
             className="font-mono text-[0.72rem] font-bold tracking-wide bg-[#0F1F3D] text-[#FAF7F0] px-4 py-2 rounded-full hover:bg-[#162E4D] transition-colors"
           >
-            View all 29 →
+            View all {certs.length} →
           </button>
         </div>
 
